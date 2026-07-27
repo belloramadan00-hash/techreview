@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — TechReview</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232566eb'/><text x='50' y='68' font-family='Arial, sans-serif' font-size='52' font-weight='bold' text-anchor='middle' fill='white'>TR</text></svg>" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232566eb'/><text x='50' y='68' font-family='Arial, sans-serif' font-size='52' font-weight='bold' text-anchor='middle' fill='white'>TR</text></svg>" />
+  
+  <!-- EmailJS Setup -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function() {
+      emailjs.init({
+        publicKey: "pg1VFAqSXAUTi9e6W", 
+      });
+    })();
+  </script>
+
+  <!-- Floating WhatsApp & Pulse Animation Styles -->
+  <style>
+    .whatsapp-fab {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background-color: #075E54; 
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+      z-index: 9999;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      animation: whatsapp-pulse 2s infinite;
+    }
+    .whatsapp-fab svg {
+      width: 32px;
+      height: 32px;
+      fill: #ffffff;
+    }
+    .whatsapp-fab:hover {
+      background-color: #128C7E; 
+      transform: scale(1.08);
+    }
+    .whatsapp-fab:active {
+      transform: scale(0.95);
+    }
+    @keyframes whatsapp-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(7, 94, 84, 0.7); }
+      70% { box-shadow: 0 0 0 15px rgba(7, 94, 84, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(7, 94, 84, 0); }
+    }
+    @media (max-width: 480px) {
+      .whatsapp-fab { bottom: 20px; right: 20px; width: 55px; height: 55px; }
+      .whatsapp-fab svg { width: 28px; height: 28px; }
+    }
+
+    /* Contact Page Specific Styles */
+    .contact-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 48px 60px;
+    }
+
+    .contact-header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-top: 20px;
+    }
+
+    .contact-header h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+
+    .contact-header p {
+      color: var(--sub);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px 52px;
+      max-width: 780px;
+      margin: 0 auto;
+      box-shadow: 0 12px 40px rgba(20, 24, 50, 0.04);
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: #fafafa;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px var(--primary-tint);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    /* Submit Button - Styled with the dark primary color */
+    .submit-btn {
+      width: 100%;
+      background: var(--primary) !important;
+      color: #fff !important;
+      border: none;
+      padding: 16px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px var(--primary-tint);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      font-family: inherit;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-dark) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--primary-tint);
+    }
+
+    .submit-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 2px 6px var(--primary-tint);
+    }
+
+    .success-banner {
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      font-weight: 600;
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .contact-container {
+        padding: 0 20px 40px;
+      }
+      .contact-card {
+        padding: 32px 24px;
+      }
+      .contact-header h1 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .contact-container {
+        padding: 0 16px 30px;
+      }
+      .contact-card {
+        padding: 24px 16px;
+      }
+      .contact-header h1 {
+        font-size: 1.6rem;
+      }
+      .submit-btn {
+        padding: 14px 20px;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo"><span class="mark">TR</span> TechReview</a>
+  
+<div class="hamburger" id="hamburger">
+  <span class="bar"></span>
+  <span class="bar"></span>
+  <span class="bar"></span>
+</div>
+  <!-- Navigation Menu -->
+  <nav id="nav-menu">
+    <a href="reviews.html">Reviews</a>
+    <a href="guides.html">Guides</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="nav-btn">Contact</a>
+  </nav>
+</header>
+
+<!-- Hero Section with Gradient Background -->
+<section class="hero contact-hero">
+  <div class="eyebrow">📬 GET IN TOUCH</div>
+  <h1>Contact Us</h1>
+  <p class="lede">Have questions, feedback, or hardware review suggestions? Drop us a line.</p>
+</section>
+<main class="contact-container">
+  <div class="contact-header">
+    <h1>We'd Love to Hear From You</h1>
+    <p>Whether you have a question about a product, want to suggest a review, or just want to say hello — reach out and we'll get back to you within 24 hours.</p>
+  </div>
+
+  <div class="contact-card">
+    <div id="successBanner" class="success-banner">
+      ✓ Message sent successfully! We will get back to you within 24 hours.
+    </div>
+
+    <form id="contactForm">
+      <div class="form-group">
+        <label for="userName">Full Name</label>
+        <input type="text" id="userName" name="from_name" required placeholder="Alex Johnson">
+      </div>
+
+      <div class="form-group">
+        <label for="userEmail">Email Address</label>
+        <input type="email" id="userEmail" name="reply_to" required placeholder="alex@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="msgSubject">Subject</label>
+        <input type="text" id="msgSubject" name="subject" required placeholder="Hardware Review Inquiry">
+      </div>
+
+      <div class="form-group">
+        <label for="userMessage">Message</label>
+        <textarea id="userMessage" name="message" rows="6" required placeholder="Write your message details here..."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Send Message</button>
+    </form>
+  </div>
+</main>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/2347086509637?text=Hi%20TechReview,%20I'd%20like%20to%20get%20in%20touch!" 
+   class="whatsapp-fab" 
+   target="_blank" 
+   rel="noopener noreferrer"
+   title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24">
+    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.717-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.725 1.451 5.436 0 9.86-4.413 9.863-9.847.002-2.633-1.023-5.105-2.887-6.974-1.864-1.871-4.345-2.902-6.978-2.902-5.44 0-9.866 4.416-9.869 9.85-.001 1.655.436 3.274 1.266 4.7l-.978 3.57 3.659-.958zm13.111-6.12c-.29-.146-1.715-.847-1.98-.942-.266-.096-.459-.146-.653.146-.193.291-.748.942-.917 1.134-.169.193-.338.217-.628.072-.29-.146-1.226-.452-2.334-1.441-.862-.77-1.444-1.72-1.613-2.012-.17-.291-.018-.449.127-.593.13-.13.29-.339.435-.509.145-.17.193-.291.29-.485.097-.194.049-.364-.025-.509-.073-.146-.653-1.574-.894-2.157-.234-.564-.47-.488-.653-.497-.169-.008-.363-.01-.557-.01-.194 0-.51.073-.776.364-.266.291-1.015.992-1.015 2.422 0 1.43 1.039 2.816 1.184 3.01.145.194 2.045 3.123 4.955 4.379.692.299 1.233.478 1.654.61.696.22 1.329.19 1.83.114.56-.085 1.715-.7 1.956-1.38.242-.679.242-1.261.17-1.38-.072-.119-.266-.193-.556-.339z"/>
+  </svg>
+</a>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="logo"><span class="mark">TR</span> TechReview</div>
+      <p style="margin-top: 12px; font-size: 0.9rem; color: var(--sub);">
+        <i class="fas fa-map-pin" style="margin-right: 6px;"></i> <strong>Nigeria only.</strong> We do not ship outside Nigeria.
+      </p>
+    </div>
+    <div class="footer-col"><h4>REVIEWS</h4><a href="reviews.html">Audio</a><a href="reviews.html">Keyboards</a><a href="reviews.html">Wearables</a></div>
+    <div class="footer-col"><h4>RESOURCES</h4><a href="guides.html">Guides</a><a href="about.html">About Us</a></div>
+    <div class="footer-col"><h4>COMPANY</h4><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 TechReview. Independent reviews and buying guides for Nigerian buyers.</div>
+  </div>
+</footer>
+
+<!-- Form & Mobile Menu Logic -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('contactForm');
+  const banner = document.getElementById('successBanner');
+
+  if (form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); 
+
+      // Visual feedback states
+      banner.innerText = "Sending message...";
+      banner.style.display = 'block';
+      banner.style.background = '#eff6ff'; 
+      banner.style.borderColor = '#bfdbfe';
+      banner.style.color = '#1e40af';
+      
+      banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      // Using your Service ID and Contact Template ID
+      emailjs.sendForm('service_2qoxjjv', 'template_d4kk7wx', this)
+        .then(() => {
+          banner.innerText = "✓ Message sent successfully! We will get back to you within 24 hours.";
+          banner.style.background = '#ecfdf5'; 
+          banner.style.borderColor = '#a7f3d0';
+          banner.style.color = '#065f46';
+          form.reset(); 
+        }, (error) => {
+          console.error('EmailJS Error:', error);
+          banner.innerText = "Oops! Something went wrong. Please try again.";
+          banner.style.background = '#fef2f2';
+          banner.style.borderColor = '#fca5a5';
+          banner.style.color = '#991b1b';
+        });
+    });
+  }
+
+  // Unified Hamburger Logic - Slide from Right
+  const hamburger = document.querySelector('.hamburger');
+  const navMenu = document.getElementById('nav-menu');
+
+  if (hamburger && navMenu) {
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+  }
+});
+</script>
+</body>
+</html>

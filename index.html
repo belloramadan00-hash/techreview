@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechReview — Honest Reviews for Modern Tech</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232566eb'/><text x='50' y='68' font-family='Arial, sans-serif' font-size='52' font-weight='bold' text-anchor='middle' fill='white'>TR</text></svg>" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232566eb'/><text x='50' y='68' font-family='Arial, sans-serif' font-size='52' font-weight='bold' text-anchor='middle' fill='white'>TR</text></svg>" />
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo"><span class="mark">TR</span> TechReview</a>
+  
+  <div class="hamburger" id="hamburger">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </div>
+
+  <!-- Navigation Menu -->
+  <nav id="nav-menu">
+    <a href="reviews.html">Reviews</a>
+    <a href="guides.html">Guides</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="nav-btn">Contact</a>
+  </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero-home">
+  <div class="hero-content">
+    
+    <!-- Left: Text -->
+    <div class="hero-text">
+      <div class="eyebrow">INDEPENDENT TECH REVIEWS</div>
+      <h1>Honest Reviews,<br />Buy with Confidence.</h1>
+      <p class="lede">Research-driven reviews, buying guides, and comparisons to help you make confident technology purchases.</p>
+      
+      <div class="cta-group">
+        <button class="btn-primary" onclick="window.location.href='reviews.html'">Browse All Reviews</button>
+        <div class="trust-note">
+          <span>150+ Products Researched</span>
+          <span class="dot"></span>
+          <span>📖 Updated weekly</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Product Showcase -->
+    <div class="hero-showcase">
+      <div class="showcase-container">
+        
+        <!-- Card 1: Laptop (top-left) -->
+        <div class="showcase-card card-1">
+          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=300&auto=format&fit=crop" alt="MacBook Pro" loading="lazy">
+          <div class="score-badge">4.9 ★</div>
+          <span class="label">Laptops</span>
+        </div>
+
+        <!-- Card 2: Headphones (center, largest) -->
+        <div class="showcase-card card-2">
+          <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=300&auto=format&fit=crop" alt="Sony WH-1000XM5" loading="lazy">
+          <div class="score-badge">4.6 ★</div>
+          <span class="label">Audio</span>
+        </div>
+
+        <!-- Card 3: Keyboard (bottom-right) -->
+        <div class="showcase-card card-3">
+          <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?q=80&w=300&auto=format&fit=crop" alt="Keychron Keyboard" loading="lazy">
+          <div class="score-badge">4.7 ★</div>
+          <span class="label">Keyboards</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== TRUST BAR ===== -->
+<!-- <div class="trust-bar">
+  <div class="trust-bar-inner">
+    <span><span class="icon">🔍</span> Independent Reviews</span>
+    <span><span class="icon">📖</span> Expert Buying Guides</span>
+    <span><span class="icon">🔄</span> Regularly Updated</span>
+    <span><span class="icon">🎯</span> Honest Recommendations</span>
+  </div>
+</div> -->
+
+<!-- ===== REST OF PAGE ===== -->
+<div class="featured-wrap">
+  <div class="featured-card">
+    <div class="featured-visual">
+      <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=800&auto=format&fit=crop" alt="Sony WH-1000XM5 Headphones" />
+    </div>
+    <div>
+      <div class="badge-row">
+        <span class="badge">Featured Review</span>
+        <span class="badge plain">Audio</span>
+      </div>
+      <h2>Sony WH-1000XM5 Review</h2>
+      <div class="meta">Updated Late 2026 · 12 min read</div>
+      <p>The WH-1000XM5 remains the noise-canceling benchmark for frequent travelers and remote workers. Sony refined the industrial design, improved call quality, and kept the 30-hour battery that made the previous generation famous.</p>
+      <p>Based on expert reviews, official specifications, and long-term user feedback, the Sony WH-1000XM5 continues to rank among the best wireless noise-cancelling headphones available</p>
+      <button class="btn-primary" style="margin-top:6px;" onclick="window.location.href='reviews.html'">Read Full Review &amp; Check Price</button>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="reviews">
+  <div class="section-head">
+    <div>
+      <h2>Latest Reviews</h2>
+      <p>Fresh takes on the gear we use every day.</p>
+    </div>
+    <a class="view-all" href="reviews.html">View all →</a>
+  </div>
+
+  <div class="grid" id="reviewGrid">
+    <article class="card">
+      <div class="thumb">
+        <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?q=80&w=500&auto=format&fit=crop" alt="Keychron Mechanical Keyboard" />
+      </div>
+      <div class="card-body">
+        <span class="tag">Keyboards</span>
+        <h3>Keychron Q1 Pro Review</h3>
+        <p>A wireless aluminum gasket-mount keyboard that feels premium without the custom-kit price tag.</p>
+        <a class="read-link" href="reviews.html">Read review <span class="arrow">→</span></a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb">
+        <img src="https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?q=80&w=500&auto=format&fit=crop" alt="Apple Watch Smartwatch" />
+      </div>
+      <div class="card-body">
+        <span class="tag">Wearables</span>
+        <h3>Apple Watch Series 10 Review</h3>
+        <p>Lighter, brighter, and faster — but the real upgrade is the redesigned sleep and training stack.</p>
+        <a class="read-link" href="reviews.html">Read review <span class="arrow">→</span></a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb">
+        <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?q=80&w=500&auto=format&fit=crop" alt="Portable Monitor Display" />
+      </div>
+      <div class="card-body">
+        <span class="tag">Monitors</span>
+        <h3>Espresso Display 15 Review</h3>
+        <p>A portable 4K monitor built for laptop-first professionals who need screen real estate anywhere.</p>
+        <a class="read-link" href="reviews.html">Read review <span class="arrow">→</span></a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb">
+        <img src="https://images.unsplash.com/photo-1593642702821-c8da6771f3c6?q=80&w=500&auto=format&fit=crop" alt="Smartphone Review" />
+      </div>
+      <div class="card-body">
+        <span class="tag">Smartphones</span>
+        <h3>Samsung Galaxy S25 Ultra Review</h3>
+        <p>The ultimate Android flagship with a 200MP camera, S Pen, and a stunning 6.8-inch Dynamic AMOLED display.</p>
+        <a class="read-link" href="reviews.html">Read review <span class="arrow">→</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div><div class="logo"><span class="mark">TR</span> TechReview</div></div>
+    <div class="footer-col"><h4>REVIEWS</h4><a href="reviews.html">Audio</a><a href="reviews.html">Keyboards</a></div>
+    <div class="footer-col"><h4>RESOURCES</h4><a href="guides.html">Guides</a></div>
+    <div class="footer-col"><h4>COMPANY</h4><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+  </div>
+
+  <hr style="border: 0; border-top: 1px solid rgba(255, 255, 255, 0.1); margin: 1.5rem 0;" />
+
+  <div class="footer-bottom" style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6; max-width: 800px; margin: 0 auto; text-align: center; padding: 0 1rem;">
+    <p>
+      <strong>Disclaimer:</strong>TechReview is an independent review and recommendation website. We may earn a commission when you purchase through affiliate links at no additional cost to you. Our content is based on research from trusted expert reviews, official product information, and verified user feedback unless otherwise stated.
+    </p>
+    <p style="margin-top: 0.75rem; font-size: 0.8rem; color: #64748b;">
+      &copy; 2026 TechReview. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+  // Initialize EmailJS
+  (function() {
+      emailjs.init({
+        publicKey: "pg1VFAqSXAUTi9e6W"
+      });
+  })();
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const homepageCards = document.querySelectorAll('.card');
+
+    homepageCards.forEach(card => {
+      const titleElement = card.querySelector('h3') || card.querySelector('h4') || card.querySelector('.card-title');
+      const dataTitle = card.getAttribute('data-title');
+      const rawTitle = dataTitle || (titleElement ? titleElement.innerText : null);
+
+      if (rawTitle) {
+        let urlSlug = rawTitle.toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-');
+        urlSlug = urlSlug.replace(/-review$/, '');
+        
+        const readLink = card.querySelector('.read-link') || card.querySelector('a');
+        if (readLink) {
+          readLink.href = `product-review.html?id=${urlSlug}`;
+        }
+      }
+    });
+
+    // ====== FIXED HAMBURGER MENU ======
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+
+    if (hamburger && navMenu) {
+      hamburger.addEventListener('click', function(e) {
+        e.stopPropagation();
+        this.classList.toggle('active');
+        navMenu.classList.toggle('active');
+      });
+
+      // Close menu when clicking outside
+      document.addEventListener('click', function(e) {
+        if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+          hamburger.classList.remove('active');
+          navMenu.classList.remove('active');
+        }
+      });
+    }
+  });
+</script>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/2347086509637?text=Hi%20TechReview,%20I'd%20like%20to%20suggest%20a%20product%20or%20get%20in%20touch!" 
+   class="whatsapp-fab" 
+   target="_blank" 
+   rel="noopener noreferrer"
+   title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.455 5.703 1.456h.004c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="#ffffff"/>
+  </svg>
+</a>
+
+</body>
+</html>

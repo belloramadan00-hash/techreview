@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="pageTitle">Guide — TechReview</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232566eb'/><text x='50' y='68' font-family='Arial, sans-serif' font-size='52' font-weight='bold' text-anchor='middle' fill='white'>TR</text></svg>" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232566eb'/><text x='50' y='68' font-family='Arial, sans-serif' font-size='52' font-weight='bold' text-anchor='middle' fill='white'>TR</text></svg>" />
+  <style>
+    /* =========================================
+       OPENGUIDES - ENHANCED DESIGN
+       ========================================= */
+    
+    .guide-header {
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 50%, #2563EB 100%);
+      color: white;
+      padding: 56px 48px 44px;
+      text-align: center;
+      border-radius: 0 0 32px 32px;
+      margin-bottom: 48px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(37, 99, 235, 0.3);
+    }
+    
+    .guide-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+    
+    .guide-header::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.12), transparent 60%);
+      animation: heroGlow 8s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    
+    @keyframes heroGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(5%, 5%) scale(1.1); }
+    }
+    
+    .guide-header .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    
+    .guide-header .back-link:hover {
+      color: white;
+      transform: translateX(-4px);
+    }
+    
+    .guide-header .back-link svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+    }
+    
+    .guide-header .cat-emoji {
+      font-size: 3.6rem;
+      margin-bottom: 12px;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .guide-header h1 {
+      background: linear-gradient(135deg, #60A5FA 0%, #2563EB 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+      letter-spacing: -1px;
+    }
+    
+    .guide-header .subtitle {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .guide-header .meta-info {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .guide-header .meta-info span {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(4px);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    
+    .guide-header .meta-info .difficulty-badge {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Guide content */
+    .guide-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 48px 60px;
+    }
+    
+    .guide-section {
+      margin-bottom: 48px;
+    }
+    
+    .guide-section h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+    
+    .guide-section p {
+      color: var(--sub);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    
+    .guide-section img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin: 16px 0;
+    }
+    
+    /* Table of Contents */
+    .toc-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    
+    .toc-container h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+    
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .toc-list li {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .toc-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .toc-list a {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: color 0.2s ease;
+      display: block;
+    }
+    
+    .toc-list a:hover {
+      color: var(--primary-dark);
+    }
+    
+    /* Product Recommendation Cards */
+    .guide-product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 16px;
+    }
+    
+    .guide-product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeInUp 0.5s ease forwards;
+      opacity: 0;
+    }
+    
+    .guide-product-card:nth-child(1) { animation-delay: 0.05s; }
+    .guide-product-card:nth-child(2) { animation-delay: 0.10s; }
+    .guide-product-card:nth-child(3) { animation-delay: 0.15s; }
+    
+    .guide-product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    
+    .guide-product-card .product-thumb {
+      height: 160px;
+      background: #eef0f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .guide-product-card .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    
+    .guide-product-card .product-body {
+      padding: 20px;
+    }
+    
+    .guide-product-card .product-body h4 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+    
+    .guide-product-card .product-body p {
+      font-size: 0.92rem;
+      color: var(--sub);
+      margin: 0 0 12px;
+      line-height: 1.5;
+    }
+    
+    .guide-product-card .product-body .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    
+    .guide-product-card .product-body .stars {
+      color: #f5a623;
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+    
+    .guide-product-card .product-body .score {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--sub);
+    }
+    
+    .guide-product-card .product-body .cta-btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      transition: background 0.2s ease;
+    }
+    
+    .guide-product-card .product-body .cta-btn:hover {
+      background: var(--primary-dark);
+    }
+    
+    /* Related Guides */
+    .related-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+      margin-top: 16px;
+    }
+    
+    .related-guide-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: block;
+    }
+    
+    .related-guide-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      border-color: var(--primary);
+    }
+    
+    .related-guide-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+    
+    .related-guide-card .arrow {
+      color: var(--primary);
+      font-weight: 700;
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+    
+    .related-guide-card:hover .arrow {
+      transform: translateX(4px);
+    }
+    
+    /* Responsive */
+    @media (max-width: 860px) {
+      .guide-header {
+        padding: 40px 24px 32px;
+        border-radius: 0 0 24px 24px;
+      }
+      
+      .guide-header h1 {
+        font-size: 2.2rem;
+      }
+      
+      .guide-header .subtitle {
+        font-size: 1rem;
+      }
+      
+      .guide-content {
+        padding: 0 24px 40px;
+      }
+      
+      .guide-section h2 {
+        font-size: 1.4rem;
+      }
+      
+      .guide-section p {
+        font-size: 0.95rem;
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .guide-header h1 {
+        font-size: 1.8rem;
+      }
+      
+      .guide-header .cat-emoji {
+        font-size: 2.8rem;
+      }
+      
+      .guide-content {
+        padding: 0 16px 30px;
+      }
+      
+      .guide-product-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .related-guide-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .guide-header h1 {
+        font-size: 1.5rem;
+      }
+      
+      .guide-header .cat-emoji {
+        font-size: 2.4rem;
+      }
+      
+      .guide-header .meta-info {
+        gap: 12px;
+      }
+      
+      .guide-header .meta-info span {
+        font-size: 0.75rem;
+        padding: 4px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo"><span class="mark">TR</span> TechReview</a>
+  
+  <div class="hamburger" id="hamburger">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </div>
+  
+  <nav id="nav-menu">
+    <a href="reviews.html">Reviews</a>
+    <a href="guides.html">Guides</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="nav-btn">Contact</a>
+  </nav>
+</header>
+
+<!-- Dynamic Content Container -->
+<div id="guideContainer"></div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="logo"><span class="mark">TR</span> TechReview</div>
+      <p>Independent reviews and buying guides for the tech that matters.</p>
+    </div>
+    <div class="footer-col">
+      <h4>REVIEWS</h4>
+      <a href="reviews.html">Smartphones</a>
+      <a href="reviews.html">Laptops</a>
+      <a href="reviews.html">Audio</a>
+    </div>
+    <div class="footer-col">
+      <h4>RESOURCES</h4>
+      <a href="guides.html">Guides</a>
+      <a href="about.html">About Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>COMPANY</h4>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 TechReview. Lab verified benchmarking data independent loops.</div>
+  </div>
+</footer>
+
+<!-- Hamburger Menu Script -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+
+    if (hamburger && navMenu) {
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('active');
+      });
+    }
+  });
+</script>
+
+<!-- Main Guide Rendering Script (IIFE - works locally) -->
+<script>
+  (function() {
+    // Inline GUIDES data (self-contained)
+    const GUIDES = [
+      {
+        title: "The Ultimate Audio Buying Guide",
+        slug: "audio",
+        description: "Find the perfect headphones, earbuds, or speakers for your budget and lifestyle.",
+        category: "Audio",
+        emoji: "🎧",
+        readingTime: "12 min read",
+        difficulty: "Beginner",
+        image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=800&auto=format&fit=crop",
+        sections: [
+          {
+            heading: "Understanding Audio Quality",
+            content: "<p>When shopping for audio gear, the most important factor is how the headphones or speakers reproduce sound. Frequency response, impedance, and driver size all play a role in the final listening experience.</p><p>For casual listeners, a balanced sound profile is often the safest choice. Audiophiles may prefer neutral or reference tuning, while bass lovers should look for models with emphasized low-end response.</p>"
+          },
+          {
+            heading: "Wired vs. Wireless",
+            content: "<p>Wired headphones offer zero latency, unlimited battery life, and often better sound quality for the price. Wireless headphones provide freedom of movement and modern features like active noise cancellation (ANC).</p><p>If you're a gamer or audio professional, wired is the better choice. For commuters and casual listeners, wireless is the way to go.</p>"
+          },
+          {
+            heading: "Noise Cancellation Explained",
+            content: "<p>Active Noise Cancellation (ANC) uses microphones and digital processing to cancel out ambient noise. This is ideal for flights, open offices, and noisy commutes.</p><p>Passive noise isolation relies on the physical design of the headphones to block sound. ANC is generally more effective, but it consumes more battery.</p>"
+          }
+        ],
+        recommendedProducts: [
+          {
+            name: "Sony WH-1000XM5",
+            image: "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/47/5796331/1.jpg?2551",
+            explanation: "The best noise-canceling headphones on the market with class-leading ANC and 30-hour battery life.",
+            rating: 4.6,
+            ctaLink: "product-review.html?id=sony-wh-1000xm5"
+          },
+          {
+            name: "Sennheiser HD 600",
+            image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMQ1Q17yi9XPGSlnZo9Wqrc5WBjgefcpIad_FbDMnG-g&s=10",
+            explanation: "The audiophile's choice — neutral reference sound that has remained unchanged for over 25 years.",
+            rating: 4.7,
+            ctaLink: "product-review.html?id=sennheiser-hd-600"
+          }
+        ],
+        relatedGuides: [
+          { title: "Best Keyboards for Work", slug: "keyboards" },
+          { title: "Top Wearables for Fitness", slug: "wearables" },
+          { title: "Ultimate Monitor Buying Guide", slug: "monitors" }
+        ]
+      },
+      {
+        title: "Best Keyboards for Work and Play",
+        slug: "keyboards",
+        description: "From mechanical to membrane, find the perfect keyboard for your typing style and gaming needs.",
+        category: "Keyboards",
+        emoji: "⌨️",
+        readingTime: "10 min read",
+        difficulty: "Beginner",
+        image: "https://images.unsplash.com/photo-1595225476474-87563907a212?q=80&w=800&auto=format&fit=crop",
+        sections: [
+          {
+            heading: "Mechanical vs. Membrane",
+            content: "<p>Mechanical keyboards use individual switches for each key, offering tactile feedback, durability, and customization. Membrane keyboards are quieter, cheaper, and more common in office environments.</p><p>For gaming, mechanical is the clear winner. For typing-heavy work, both can work well — it comes down to personal preference.</p>"
+          },
+          {
+            heading: "Switch Types Explained",
+            content: "<p>Linear switches (e.g., Cherry MX Red) offer a smooth keystroke with no tactile bump — ideal for gaming. Tactile switches (e.g., Cherry MX Brown) provide feedback without the click — great for typing. Clicky switches (e.g., Cherry MX Blue) are loud and satisfying but may annoy coworkers.</p>"
+          },
+          {
+            heading: "Size Matters: Full, TKL, and 60%",
+            content: "<p>Full-size keyboards include a numpad for data entry. TKL (tenkeyless) removes the numpad for more desk space. 60% keyboards remove the arrow keys and function row for ultimate portability.</p><p>Choose based on your workflow. If you use the numpad daily, go full-size. If you travel frequently, 60% is the best option.</p>"
+          }
+        ],
+        recommendedProducts: [
+          {
+            name: "Keychron Q1 Pro",
+            image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSDHCW4Ou8QQV1L4ltw7eF43RBBGNTrGuu4Yk6JR-jFw&s=10",
+            explanation: "Premium wireless mechanical keyboard with gasket-mount design and hot-swappable switches.",
+            rating: 4.6,
+            ctaLink: "product-review.html?id=keychron-q1-pro"
+          },
+          {
+            name: "Logitech MX Keys S",
+            image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQf235pQeRz7UtjfFeqv-HYgvsDAuMK-qiAwzOqGtXR-A&s=10",
+            explanation: "The best low-profile productivity keyboard with silent scissor switches and multi-device support.",
+            rating: 4.6,
+            ctaLink: "product-review.html?id=logitech-mx-keys-s"
+          }
+        ],
+        relatedGuides: [
+          { title: "Ultimate Audio Buying Guide", slug: "audio" },
+          { title: "Top Wearables for Fitness", slug: "wearables" },
+          { title: "Best Mice for Productivity", slug: "mice" }
+        ]
+      },
+      {
+        title: "Top Wearables for Fitness and Health",
+        slug: "wearables",
+        description: "Smartwatches, fitness trackers, and health rings to help you track your activity and improve your well-being.",
+        category: "Wearables",
+        emoji: "⌚",
+        readingTime: "11 min read",
+        difficulty: "Intermediate",
+        image: "https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?q=80&w=800&auto=format&fit=crop",
+        sections: [
+          {
+            heading: "Smartwatches vs. Fitness Trackers",
+            content: "<p>Smartwatches offer full smartphone integration, app ecosystems, and larger displays. Fitness trackers are lighter, cheaper, and focus purely on activity and sleep tracking.</p><p>If you want notifications and apps on your wrist, get a smartwatch. If you only care about steps, heart rate, and sleep, a fitness tracker is more cost-effective.</p>"
+          },
+          {
+            heading: "Key Health Sensors to Look For",
+            content: "<p>The most important sensors are heart rate monitoring (PPG), blood oxygen (SpO2), and sleep tracking. Some advanced devices include ECG, skin temperature, and stress monitoring.</p><p>For most users, heart rate and sleep tracking are the most useful. ECG and temperature sensors are good to have but not essential.</p>"
+          },
+          {
+            heading: "Battery Life Considerations",
+            content: "<p>Apple Watch and Google Pixel Watch offer about 1 day of battery life. Garmin and Amazfit watches can last 7–24 days. Fitbit and Oura devices typically last 5–7 days.</p><p>If you hate charging daily, choose a Garmin or Amazfit. If you want the most advanced features, Apple Watch is the best choice.</p>"
+          }
+        ],
+        recommendedProducts: [
+          {
+            name: "Apple Watch Series 10",
+            image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTz2QJ9vkTtYJTNkbv7xCZj3phgrUVHb3ciZiRQTa9ytw&s=10",
+            explanation: "The best all-round smartwatch for iPhone users with a thinner design and brighter display.",
+            rating: 4.6,
+            ctaLink: "product-review.html?id=apple-watch-series-10"
+          },
+          {
+            name: "Oura Ring Gen 3",
+            image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuMh8rMLYC434pu-oml0KuvH8S4BFEAzAWbK_dHy0IxA&s=10",
+            explanation: "Discreet sleep and health tracking in a comfortable ring form factor with 7-day battery life.",
+            rating: 4.5,
+            ctaLink: "product-review.html?id=oura-ring-gen-3"
+          }
+        ],
+        relatedGuides: [
+          { title: "Ultimate Audio Buying Guide", slug: "audio" },
+          { title: "Best Keyboards for Work", slug: "keyboards" },
+          { title: "Ultimate Monitor Buying Guide", slug: "monitors" }
+        ]
+      }
+    ];
+
+    function starString(rating) {
+      var full = Math.round(rating);
+      return "★★★★★".slice(0, full) + "☆☆☆☆☆".slice(0, 5 - full);
+    }
+
+function renderGuide() {
+  var container = document.getElementById('guideContainer');
+  var params = new URLSearchParams(window.location.search);
+  var slug = params.get('category');
+
+  if (!slug) {
+    container.innerHTML = `
+      <div style="text-align: center; padding: 60px 20px;">
+        <h2>No guide selected</h2>
+        <p><a href="guides.html" style="color: var(--primary); font-weight: 700;">← Back to all guides</a></p>
+      </div>
+    `;
+    document.title = "Guide not found — TechReview";
+    return;
+  }
+
+  var guide = null;
+  for (var i = 0; i < GUIDES.length; i++) {
+    if (GUIDES[i].slug === slug) {
+      guide = GUIDES[i];
+      break;
+    }
+  }
+
+  if (!guide) {
+    container.innerHTML = `
+      <div style="text-align: center; padding: 60px 20px;">
+        <h2>We couldn't find that guide.</h2>
+        <p><a href="guides.html" style="color: var(--primary); font-weight: 700;">← Back to all guides</a></p>
+      </div>
+    `;
+    document.title = "Guide not found — TechReview";
+    return;
+  }
+
+  document.title = guide.title + " — TechReview";
+
+  // Build TOC
+  var tocHtml = '';
+  if (guide.sections.length > 1) {
+    tocHtml = `
+      <div class="toc-container">
+        <h3>Table of Contents</h3>
+        <ul class="toc-list">
+    `;
+    for (var i = 0; i < guide.sections.length; i++) {
+      tocHtml += '<li><a href="#section-' + i + '">' + guide.sections[i].heading + '</a></li>';
+    }
+    tocHtml += `
+        </ul>
+      </div>
+    `;
+  }
+
+  // Build sections with pull quote support
+  var sectionsHtml = '';
+  for (var i = 0; i < guide.sections.length; i++) {
+    var section = guide.sections[i];
+    sectionsHtml += `
+      <div class="guide-section" id="section-${i}">
+        <h2>${section.heading}</h2>
+        ${section.content}
+    `;
+    if (section.image) {
+      sectionsHtml += `<img src="${section.image}" alt="${section.heading}" loading="lazy">`;
+    }
+    // Render pull quote if present
+    if (section.pullQuote) {
+      sectionsHtml += `
+        <div class="pull-quote">
+          <p>${section.pullQuote}</p>
+        </div>
+      `;
+    }
+    sectionsHtml += `</div>`;
+  }
+
+  // Build recommended products
+  var productsHtml = '';
+  if (guide.recommendedProducts.length > 0) {
+    productsHtml = `
+      <div class="guide-section">
+        <h2>Recommended Products</h2>
+        <div class="guide-product-grid">
+    `;
+    for (var i = 0; i < guide.recommendedProducts.length; i++) {
+      var product = guide.recommendedProducts[i];
+      productsHtml += `
+        <div class="guide-product-card">
+          <div class="product-thumb">
+            <img src="${product.image}" alt="${product.name}" loading="lazy">
+          </div>
+          <div class="product-body">
+            <h4>${product.name}</h4>
+            <p>${product.explanation}</p>
+            <div class="rating-row">
+              <span class="stars">${starString(product.rating)}</span>
+              <span class="score">${product.rating.toFixed(1)} / 5</span>
+            </div>
+            <a class="cta-btn" href="${product.ctaLink}">Read Review →</a>
+          </div>
+        </div>
+      `;
+    }
+    productsHtml += `
+        </div>
+      </div>
+    `;
+  }
+
+  // Build related guides
+  var relatedHtml = '';
+  if (guide.relatedGuides.length > 0) {
+    relatedHtml = `
+      <div class="guide-section">
+        <h2>Related Guides</h2>
+        <div class="related-guide-grid">
+    `;
+    for (var i = 0; i < guide.relatedGuides.length; i++) {
+      var related = guide.relatedGuides[i];
+      relatedHtml += `
+        <a class="related-guide-card" href="openguides.html?category=${related.slug}">
+          <h4>${related.title}</h4>
+          <span class="arrow">→</span>
+        </a>
+      `;
+    }
+    relatedHtml += `
+        </div>
+      </div>
+    `;
+  }
+
+  container.innerHTML = `
+    <!-- Hero -->
+    <section class="guide-header">
+      <a href="guides.html" class="back-link">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        Back to Guides
+      </a>
+      <span class="cat-emoji">${guide.emoji}</span>
+      <h1>${guide.title}</h1>
+      <p class="subtitle">${guide.description}</p>
+      <div class="meta-info">
+        <span>📖 ${guide.readingTime}</span>
+        <span>🏷️ ${guide.category}</span>
+        <span class="difficulty-badge">📊 ${guide.difficulty}</span>
+      </div>
+    </section>
+
+    <!-- Content -->
+    <div class="guide-content">
+      ${tocHtml}
+      ${sectionsHtml}
+      ${productsHtml}
+      ${relatedHtml}
+    </div>
+  `;
+
+  // Scroll to section if anchor is present
+  if (window.location.hash) {
+    var targetId = window.location.hash.substring(1);
+    var target = document.getElementById(targetId);
+    if (target) {
+      setTimeout(function() {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+  }
+}
+
+      // Build sections
+      var sectionsHtml = '';
+      for (var i = 0; i < guide.sections.length; i++) {
+        var section = guide.sections[i];
+        sectionsHtml += `
+          <div class="guide-section" id="section-${i}">
+            <h2>${section.heading}</h2>
+            ${section.content}
+        `;
+        if (section.image) {
+          sectionsHtml += `<img src="${section.image}" alt="${section.heading}" loading="lazy">`;
+        }
+        sectionsHtml += `</div>`;
+      }
+
+      // Build recommended products
+      var productsHtml = '';
+      if (guide.recommendedProducts.length > 0) {
+        productsHtml = `
+          <div class="guide-section">
+            <h2>Recommended Products</h2>
+            <div class="guide-product-grid">
+        `;
+        for (var i = 0; i < guide.recommendedProducts.length; i++) {
+          var product = guide.recommendedProducts[i];
+          productsHtml += `
+            <div class="guide-product-card">
+              <div class="product-thumb">
+                <img src="${product.image}" alt="${product.name}" loading="lazy">
+              </div>
+              <div class="product-body">
+                <h4>${product.name}</h4>
+                <p>${product.explanation}</p>
+                <div class="rating-row">
+                  <span class="stars">${starString(product.rating)}</span>
+                  <span class="score">${product.rating.toFixed(1)} / 5</span>
+                </div>
+                <a class="cta-btn" href="${product.ctaLink}">Read Review →</a>
+              </div>
+            </div>
+          `;
+        }
+        productsHtml += `
+            </div>
+          </div>
+        `;
+      }
+
+      // Build related guides
+      var relatedHtml = '';
+      if (guide.relatedGuides.length > 0) {
+        relatedHtml = `
+          <div class="guide-section">
+            <h2>Related Guides</h2>
+            <div class="related-guide-grid">
+        `;
+        for (var i = 0; i < guide.relatedGuides.length; i++) {
+          var related = guide.relatedGuides[i];
+          relatedHtml += `
+            <a class="related-guide-card" href="openguides.html?category=${related.slug}">
+              <h4>${related.title}</h4>
+              <span class="arrow">→</span>
+            </a>
+          `;
+        }
+        relatedHtml += `
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <!-- Hero -->
+        <section class="guide-header">
+          <a href="guides.html" class="back-link">
+            <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+            Back to Guides
+          </a>
+          <span class="cat-emoji">${guide.emoji}</span>
+          <h1>${guide.title}</h1>
+          <p class="subtitle">${guide.description}</p>
+          <div class="meta-info">
+            <span>📖 ${guide.readingTime}</span>
+            <span>🏷️ ${guide.category}</span>
+            <span class="difficulty-badge">📊 ${guide.difficulty}</span>
+          </div>
+        </section>
+
+        <!-- Content -->
+        <div class="guide-content">
+          ${tocHtml}
+          ${sectionsHtml}
+          ${productsHtml}
+          ${relatedHtml}
+        </div>
+      `;
+
+      // Scroll to section if anchor is present
+      if (window.location.hash) {
+        var targetId = window.location.hash.substring(1);
+        var target = document.getElementById(targetId);
+        if (target) {
+          setTimeout(function() {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 100);
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', renderGuide);
+  })();
+</script>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/2347086509637?text=Hi%20TechReview,%20I'd%20like%20to%20get%20in%20touch!" 
+   class="whatsapp-fab" 
+   target="_blank" 
+   rel="noopener noreferrer"
+   title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.455 5.703 1.456h.004c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="#ffffff"/>
+  </svg>
+</a>
+
+</body>
+</html>
